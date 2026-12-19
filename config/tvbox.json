@@ -1341,6 +1341,16 @@
       }
     },
     {
+      "name": "Json并发",
+      "type": 2,
+      "url": "Parallel"
+    },
+    {
+      "name": "Json轮询",
+      "type": 2,
+      "url": "Sequence"
+    },
+    {
       "name": "聚合",
       "type": 3,
       "url": "Demo"
@@ -1420,16 +1430,6 @@
       "name": "线路10",
       "type": 0,
       "url": "https://www.ckplayer.vip/jiexi/?url="
-    },
-    {
-      "name": "Json并发",
-      "type": 2,
-      "url": "Parallel"
-    },
-    {
-      "name": "Json轮询",
-      "type": 2,
-      "url": "Sequence"
     },
     {
       "name": "-咸鱼-",
@@ -1515,7 +1515,7 @@
       }
     }
   ],
-  "last_updated": "2026-12-19T16:13:18.903140+00:00",
+  "last_updated": "2026-12-19T20:40:51.791326+00:00",
   "upstream_count": 4,
   "source_count": 150
 }
