@@ -3,14 +3,18 @@
 #
 # 每行一个上游源地址（TVBox 兼容配置 JSON / 轻量源 / JSONC 的 URL）。
 # 以 # 开头的行为注释，空行会被忽略。
-# 自动更新脚本会逐个拉取、合并 sites/lives/rules/flags/parses，
-# 按规范化 key 去重后写回 config/tvbox.json。
+# 自动更新脚本会按本文件从上到下的顺序拉取、合并
+# sites/lives/rules/flags/parses，按规范化 key 去重后写回：
+#   config/tvbox.json      全量主配置
+#   config/tvbox-cms.json  精简版（仅探活通过的苹果CMS标准接口）
+# 修改本文件并推送后，会自动触发一次更新，无需手动运行脚本。
 # ============================================================
 
-# 结构干净的自动生成源（本站配置的主要来源）
+# 结构干净的自动生成源（本站配置的主要来源，苹果CMS接口最集中）
 https://raw.githubusercontent.com/jiusanzhou/tvbox/main/tvbox.json
 
 # 经典长维护源：XYQTVBox（站点丰富，含 // 注释，脚本已兼容 JSONC）
+# 注：其中大量 csp/JS 爬虫站依赖客户端内置引擎，网络受限设备可能报 HTTPSStatusError
 https://raw.githubusercontent.com/qirenzhidao/tvbox18/main/XYQTVBox/XYQTVBox.json
 
 # 经典长维护源：XYQOnlineRule（站点 + 解析 + 直播 + 规则）
@@ -20,3 +24,5 @@ https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json
 https://raw.githubusercontent.com/jadehh/TVSpider/main/json/TVBox.json
 
 # ---- 想加自己的源，就往下面贴 raw 直链 ----
+# 建议：优先加苹果CMS标准接口（api.php/provide/vod），能被自动探活校验；
+#      若某个上游连续失败，脚本会记录到 config/health.json 并保留上一版好配置。

@@ -2,7 +2,8 @@ name: Auto Update TVBox Source
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # 错开整点 17 分，避开 GitHub Actions 整点排队高峰（UTC 00:17/06:17/12:17/18:17，北京时间 08:17/14:17/20:17/02:17）
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -12,9 +13,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tvbox-source-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,16 +30,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run merge script
-        run: python scripts/update.py --timeout 20
+      - name: Run merge script with health check
+        run: |
+          python scripts/update.py --health-check --timeout 15 --summary-file "$GITHUB_STEP_SUMMARY"
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add config/tvbox.json
+          git add config/tvbox.json config/tvbox-cms.json config/health.json
           if git diff --cached --quiet; then
-            echo "No changes, skip commit."
+            echo "No substantive changes, skip commit."
           else
             git commit -m "chore: auto update tvbox source [skip ci]"
             git push

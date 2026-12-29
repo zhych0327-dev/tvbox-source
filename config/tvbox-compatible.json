@@ -1,7 +1,7 @@
 {
   "_meta": {
     "purpose": "适配「订阅与 JS 源」类应用（只识别 苹果CMS type0/1、T4、标准DRPY）",
-    "note": "JS源已改为标准DRPY格式(api=引擎, ext=规则); 移除直播(该类应用会跳过)",
+    "note": "历史静态归档（2026-11-18 生成），已不再自动更新；新设备建议改用自动维护的 config/tvbox-cms.json",
     "generated": "2026-11-18"
   },
   "sites": [
