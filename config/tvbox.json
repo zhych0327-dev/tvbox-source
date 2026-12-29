@@ -61,10 +61,28 @@
       "filterable": 1
     },
     {
+      "key": "ikun",
+      "name": "🐔 爱坤",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "jinying",
       "name": "🦅 金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "liangzi",
+      "name": "🔬 量子",
+      "type": 1,
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -2351,8 +2369,8 @@
       "url": "https://www.ckplayer.vip/jiexi/?url="
     }
   ],
-  "last_updated": "2026-12-29T00:32:23.048884+00:00",
+  "last_updated": "2026-12-29T01:10:46.337399+00:00",
   "upstream_count": 4,
-  "source_count": 234,
-  "cms_verified": 11
+  "source_count": 236,
+  "cms_verified": 13
 }
